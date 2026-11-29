@@ -1,4 +1,4 @@
-﻿{
+{
   "outline": {
     "related_work": [
       {"group": "optical", "refs": ["smith2020", "wang2019"], "limitation": "多依赖实验室条件下的标准曲线，现场稳定性不足"},

@@ -1,4 +1,4 @@
-﻿resources:
+resources:
   - path: SKILL.md
     kind: skill
     description: 技能本体：组装→静态检查→编译→报告

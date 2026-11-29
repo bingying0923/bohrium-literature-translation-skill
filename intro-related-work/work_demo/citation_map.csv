@@ -1,4 +1,4 @@
-﻿sentence_id,role,refs,text
+sentence_id,role,refs,text
 p1,background,chen2021,饮用水中铅污染在许多地区仍是公共卫生问题，暴露途径与健康效应已有系统综述 [chen2021]。
 p2,related,zhao2018,实验室方法方面，ICP-MS 等方案灵敏度高 [zhao2018]，但依赖集中设施与样品前处理，难以现场部署。
 p3,related,smith2020;wang2019,光学方法方面，比色传感器与便携式光学传感被用于水质快检 [smith2020; wang2019]；成本低，但多依赖实验室条件下的标准曲线。

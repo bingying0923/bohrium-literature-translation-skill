@@ -1,4 +1,4 @@
-﻿#!/usr/bin/env python3
+#!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """把分段、译文、术语表、核验结果合成 result.json + bilingual.md + glossary.csv。
 

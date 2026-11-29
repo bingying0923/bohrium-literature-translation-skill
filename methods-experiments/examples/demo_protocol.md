@@ -1,4 +1,4 @@
-﻿# Steps
+# Steps
 
 1. 过滤水样（input: 原始水样；output: 滤液；condition: 0.45 µm 滤膜）
 2. 富集铅离子（input: 滤液；output: 富集膜；condition: 5 min 孵育）

@@ -1,4 +1,4 @@
-﻿#!/usr/bin/env python3
+#!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """合成 result.json + document.md（结构树、表格、公式、图表题注、质量报告）。
 

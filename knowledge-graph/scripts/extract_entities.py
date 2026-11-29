@@ -1,4 +1,4 @@
-﻿#!/usr/bin/env python3
+#!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """从论文文本抽取科研实体（方法/材料/指标/任务/结论），带原文锚点。
 

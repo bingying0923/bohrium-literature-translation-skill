@@ -1,4 +1,4 @@
-﻿resources:
+resources:
   - path: SKILL.md
     kind: skill
     description: 技能本体：解析→写作→七项校验→产出
