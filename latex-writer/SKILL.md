@@ -10,6 +10,15 @@ version: 1.0.0
 
 **不做什么**：不把 PDF/截图当交付；不隐瞒"本机没编译过"；不靠缩放掩盖表格溢出。
 
+## 0. 预算与停止规则（强制先读）
+
+评测环境有硬预算（约 64 次模型请求 / 900 秒）且**通常没有 TeX 发行版**：
+
+1. **不要尝试安装 TeX**（`tlmgr`/`apt`/下载安装包）——一定会超预算并拖垮整次评测。
+2. **同一命令连续失败 2 次就停**，改走静态检查路径，并在 `build.note` 写明"环境无引擎，未编译"。
+3. **先落盘**：`build_tex.py` 跑完就先输出一版 `result.json`（`status=partial`），再继续 lint 与编译尝试；宁可交"静态检查通过但未编译"，不可中途崩掉什么都不留。
+4. 无引擎时**不要**反复重跑编译命令；`make_result.py` 不带 `--compile` 也能出完整报告。
+5. 大文档（>2000 行）只对主文件做检查，`\input` 引入的子文件抽查 2~3 个即可。
 ## 1. 适用条件
 
 - 输入：结构化内容（doc.json）或已有 `.tex` + `.bib`
@@ -58,7 +67,15 @@ python3 scripts/lint_tex.py --tex main.tex --bib refs.bib --out work/lint.json
 | 非 ASCII | warning | 需 xelatex/ctex |
 | 宏包重复 | warning | 重复加载 |
 
-### Step 3 编译（有环境时）
+### Step 3 环境探测与编译
+
+`ash
+python3 scripts/check_env.py --tex main.tex --bib refs.bib --out work/env.json
+`
+
+输出可用引擎、所需宏包、是否含中文（需 xelatex+ctex）、预期轮次与**可直接复制的编译命令**；无引擎时给出明确提示。
+
+### Step 3.5 编译（有环境时）
 
 ```bash
 python3 scripts/make_result.py --tex main.tex --lint work/lint.json --compile --out /app/output/result.json
@@ -123,3 +140,5 @@ templates/result.schema.json  输出结构
 templates/article.tex         最小可用导言区模板
 examples/                     最小示例（示意输出）
 ```
+
+
